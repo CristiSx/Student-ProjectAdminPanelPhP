@@ -24,7 +24,7 @@ const Inscrieri = () => {
   useEffect(() => {
     const fetchInscrieri = async () => {
       try {
-        const response = await fetch("http://localhost:3000/api/inscrieri");
+        const response = await fetch("http://localhost:8000/inscrieri/get.php");
         if (!response.ok) throw new Error("Eroare în preluarea datelor");
         const data: Inscriere[] = await response.json();
         setInscrieri(data);
@@ -49,7 +49,7 @@ const Inscrieri = () => {
   const saveEdit = async () => {
     if (!editingId) return;
     try {
-      await fetch(`http://localhost:3000/api/update/inscrieri/${editingId}`, {
+      await fetch(`http://localhost:8000/inscrieri/put.php?id=${editingId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(editingData),
@@ -72,7 +72,7 @@ const Inscrieri = () => {
   const deleteSelected = async () => {
     try {
       await Promise.all(selectedIds.map(id =>
-        fetch(`http://localhost:3000/api/delete/inscrieri/${id}`, { method: "DELETE" })
+        fetch(`http://localhost:8000/inscrieri/delete.php?id=${id}`, { method: "DELETE" })
       ));
       setInscrieri(inscrieri.filter(i => !selectedIds.includes(i.idinscriere)));
       setSelectedIds([]);
@@ -151,7 +151,7 @@ const Inscrieri = () => {
                       onChange={handleChange}
                       className="border p-1 rounded w-full"
                     />
-                  ) : (i.data_inscriere ? i.data_inscriere.split('T')[0] : 'N/A')}</td>
+                  ) : (i.data_inscriere ? i.data_inscriere.split(' ')[0] : 'N/A')}</td>
                   <td className="text-center px-4 py-2">{editingId === i.idinscriere ? (
                     <input
                       type="text"

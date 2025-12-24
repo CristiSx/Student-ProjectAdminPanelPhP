@@ -41,7 +41,7 @@ useEffect(() => {
     e.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:3000/api/inserare/inscrieri", {
+      const response = await fetch("http://localhost:8000/inscrieri/post.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData)

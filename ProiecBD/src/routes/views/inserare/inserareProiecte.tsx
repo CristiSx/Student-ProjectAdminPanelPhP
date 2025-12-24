@@ -38,7 +38,7 @@ const InserareProiecte = () => {
         e.preventDefault();
 
         try {
-            const response = await fetch("http://localhost:3000/api/inserare/proiecte", {
+            const response = await fetch("http://localhost:8000/proiecte/post.php", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(formData)
@@ -47,6 +47,7 @@ const InserareProiecte = () => {
             if (response.ok) {
                 setMessage("Proiect inserat cu succes");
                 setFormData({ denumire: "", data_predare: "", termen_limita: "", nota: "" });
+                clearCache(CACHE_KEY);
             } else {
                 setMessage((data.error || "Eroare la inserare"));
             }

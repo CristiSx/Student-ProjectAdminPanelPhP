@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import  { useEffect, useState } from "react";
 
 interface VizualizareTotala {
   idinscriere: number;
@@ -21,7 +21,7 @@ const vizualizareTotala = () => {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          "http://localhost:3000/api/vizualizare/totala"
+          "http://localhost:8000/total.php"
         );
         if (!response.ok) {
           throw new Error("Eroare la preluarea datelor");
@@ -77,13 +77,13 @@ const vizualizareTotala = () => {
                   <td className="text-center px-4 py-2">{row.prenume}</td>
                   <td className="text-center px-4 py-2">{row.denumire}</td>
                   <td className="text-center px-4 py-2">
-                    {row.data_predare?.split("T")[0]}
+                    {row.data_predare?.split(" ")[0]}
                   </td>
                   <td className="text-center px-4 py-2">
-                    {row.termen_limita?.split("T")[0]}
+                    {row.termen_limita?.split(" ")[0]}
                   </td>
                   <td className="text-center px-4 py-2">
-                    {row.data_inscriere?.split("T")[0]}
+                    {row.data_inscriere?.split(" ")[0]}
                   </td>
                   <td className="text-center px-4 py-2">{row.nota}</td>
                   <td className="text-center px-4 py-2">{row.status}</td>

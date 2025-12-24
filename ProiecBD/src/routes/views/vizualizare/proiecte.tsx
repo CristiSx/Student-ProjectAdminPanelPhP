@@ -24,7 +24,7 @@ const Proiecte = () => {
   useEffect(() => {
     const fetchProiecte = async () => {
       try {
-        const response = await fetch("http://localhost:3000/api/proiecte");
+        const response = await fetch("http://localhost:8000/proiecte/get.php");
         if (!response.ok) throw new Error("Eroare la preluarea datelor de la server");
         const data: Proiect[] = await response.json();
         setProiecte(data);
@@ -61,7 +61,9 @@ const Proiecte = () => {
   const deleteSelected = async () => {
     try {
       await Promise.all(selectedIds.map(id => 
-        fetch(`http://localhost:3000/api/delete/proiecte/${id}`, { method: "DELETE" })
+        fetch(`http://localhost:8000/proiecte/delete.php?id=${id}`, {
+  method: "DELETE",
+})
       ));
       setProiecte(proiecte.filter(p => !selectedIds.includes(p.idproiect)));
       setSelectedIds([]);
@@ -73,7 +75,7 @@ const Proiecte = () => {
   const saveEdit = async () => {
     if (!editingId) return;
     try {
-      await fetch(`http://localhost:3000/api/update/proiecte/${editingId}`, { 
+      await fetch(`http://localhost:8000/proiecte/put.php?id=${editingId}`, { 
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(editingData),

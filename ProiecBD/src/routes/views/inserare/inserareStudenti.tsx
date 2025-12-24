@@ -39,7 +39,7 @@ const InserareStudenti = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const response = await fetch("http://localhost:3000/api/inserare/studenti", {
+      const response = await fetch("http://localhost:8000/studenti/post.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),

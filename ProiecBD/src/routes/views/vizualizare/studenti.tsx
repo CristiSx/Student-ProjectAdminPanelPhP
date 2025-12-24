@@ -28,7 +28,7 @@ const Studenti = () => {
   useEffect(() => {
     const fetchStudenti = async () => {
       try {
-        const response = await fetch("http://localhost:3000/api/studenti");
+        const response = await fetch("http://localhost:8000/studenti/get.php");
         if (!response.ok) throw new Error("Eroare la preluarea datelor de la server");
         const data: Student[] = await response.json();
         setStudenti(data);
@@ -53,7 +53,7 @@ const Studenti = () => {
   const saveEdit = async () => {
     if (!editingId) return;
     try {
-      await fetch(`http://localhost:3000/api/update/studenti/${editingId}`, {
+      await fetch(`http://localhost:8000/studenti/put.php?id=${editingId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(editingData),
@@ -78,7 +78,7 @@ const Studenti = () => {
   const deleteSelected = async () => {
     try {
       await Promise.all(selectedIds.map(id =>
-        fetch(`http://localhost:3000/api/delete/studenti/${id}`, { method: "DELETE" })
+        fetch(`http://localhost:8000/studenti/delete.php?id=${id}`, { method: "DELETE" })
       ));
       setStudenti(studenti.filter(s => !selectedIds.includes(s.idstudent)));
       setSelectedIds([]);
